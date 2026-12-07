@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>SEETA COLLEGE EDUCATION HUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#191919;padding:20px;border-bottom:3px solid #d00030}
+.logo{font-size:21px;font-weight:900}
+.logo span{color:#ef234b}
+nav{display:flex;gap:18px;overflow:auto;margin-top:18px}
+nav a{color:white;text-decoration:none;white-space:nowrap;font-size:14px}
+.hero{padding:55px 22px;background:linear-gradient(130deg,#420014,#111)}
+.hero small{color:#ff5577;letter-spacing:2px}
+h1{font-size:36px;line-height:1.2}
+h1 span{color:#ed1744}
+p{color:#bbb;line-height:1.7}
+.btn{display:inline-block;background:#d00030;color:white;padding:13px 17px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer}
+main{max-width:1000px;margin:auto;padding:22px 16px}
+h2{font-size:23px}
+.search{width:100%;padding:15px;background:#202020;color:white;border:1px solid #555;border-radius:6px;margin:12px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#1b1b1b;border:1px solid #393939;border-left:3px solid #d00030;padding:17px;border-radius:7px}
+.card h3{font-size:16px}
+.card p{font-size:12px}
+.resource{background:#1b1b1b;padding:17px;border:1px solid #444;border-radius:7px;margin:12px 0}
+.lock{color:#ff6680;font-size:12px}
+section{margin-bottom:38px}
+footer{padding:28px;text-align:center;background:#191919;border-top:3px solid #d00030;color:#aaa;font-size:12px}
+@media(min-width:700px){.hero{padding:85px 10%}h1{font-size:52px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SEETA COLLEGE <span>EDUCATION HUB</span></div>
+<p>ACADEMIC INTELLIGENCE SYSTEM</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#subjects">Subjects</a>
+<a href="#papers">Papers</a>
+<a href="#notes">Notes</a>
+<a href="#membership">Membership</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<small>UGANDA ADVANCED LEVEL EDUCATION</small>
+<h1>YOUR KNOWLEDGE.<br><span>YOUR FUTURE.</span></h1>
+<p>Your digital learning centre for UACE examination papers, marking guides and revision notes.</p>
+<a href="#subjects" class="btn">EXPLORE SUBJECTS</a>
+</section>
+
+<main>
+<section id="subjects">
+<h2>SUBJECT DATABASE</h2>
+<p>Find your Advanced Level subjects.</p>
+<input class="search" id="search" placeholder="Search subjects...">
+<div class="grid" id="subjectGrid"></div>
+</section>
+
+<section id="papers">
+<h2>EXAMINATION PAPERS</h2>
+<div class="resource">
+<h3>UACE Past Papers</h3>
+<p>Senior Five and Senior Six examination resources.</p>
+<span class="lock">LOCKED - MEMBERS ONLY</span>
+</div>
+<div class="resource">
+<h3>Marking Guides</h3>
+<p>Suggested answers and assessment materials.</p>
+<span class="lock">LOCKED - MEMBERS ONLY</span>
+</div>
+</section>
+
+<section id="notes">
+<h2>REVISION NOTES</h2>
+<div class="resource">
+<h3>Study Notes Library</h3>
+<p>Organised subject notes and learning materials.</p>
+<span class="lock">LOCKED - MEMBERS ONLY</span>
+</div>
+</section>
+
+<section id="membership">
+<h2>PREMIUM MEMBERSHIP</h2>
+<p>Join our learning platform to access premium educational resources.</p>
+<p>Planned payment methods: MTN Mobile Money and Airtel Money.</p>
+<button class="btn" onclick="alert('Membership registration will be available after secure system setup.')">MEMBERSHIP COMING SOON</button>
+</section>
+</main>
+
+<footer>
+<strong>SEETA COLLEGE EDUCATION HUB</strong>
+<p>UACE | S.5 | S.6 | UGANDA</p>
+© <span id="year"></span> SEETA COLLEGE EDUCATION HUB
+</footer>
+
+<script>
+const subjects=[
+"Economics","Geography","History","Mathematics",
+"Biology","Chemistry","Physics","ICT",
+"General Paper","Literature","Entrepreneurship",
+"Other Subjects"
+];
+
+const grid=document.getElementById("subjectGrid");
+const search=document.getElementById("search");
+
+function displaySubjects(){
+const q=search.value.toLowerCase();
+grid.innerHTML="";
+subjects.filter(s=>s.toLowerCase().includes(q))
+.forEach(s=>{
+const card=document.createElement("div");
+card.className="card";
+const title=document.createElement("h3");
+title.textContent=s;
+const description=document.createElement("p");
+description.textContent="S.5 and S.6 resources";
+card.append(title,description);
+grid.appendChild(card);
+});
+}
+
+search.addEventListener("input",displaySubjects);
+document.getElementById("year").textContent=new Date().getFullYear();
+displaySubjects();
+</script>
+
+</body>
+</html>
